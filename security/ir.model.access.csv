@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_travel_accounting_record_user,travel.accounting.record user,model_travel_accounting_record,group_travel_accounting_user,1,1,1,0
+access_travel_accounting_record_manager,travel.accounting.record manager,model_travel_accounting_record,group_travel_accounting_manager,1,1,1,1
+access_travel_accounting_line_user,travel.accounting.line user,model_travel_accounting_line,group_travel_accounting_user,1,1,1,0
+access_travel_accounting_line_manager,travel.accounting.line manager,model_travel_accounting_line,group_travel_accounting_manager,1,1,1,1
+access_travel_expense_category_user,travel.expense.category user,model_travel_expense_category,group_travel_accounting_user,1,0,0,0
+access_travel_expense_category_manager,travel.expense.category manager,model_travel_expense_category,group_travel_accounting_manager,1,1,1,1

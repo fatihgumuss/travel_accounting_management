@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Seyahat Muhasebe Yönetimi - Kayıt Erişim Kuralları -->
+
+    <!-- Kullanıcı: Kendi oluşturduğu VEYA onaylanmış/işlenmiş kayıtları görür -->
+    <record id="travel_accounting_record_rule_user" model="ir.rule">
+        <field name="name">Seyahat Muhasebe Kaydı: Kullanıcı Kuralı</field>
+        <field name="model_id" ref="model_travel_accounting_record"/>
+        <field name="domain_force">[
+            '|',
+            ('accounting_user_id', '=', user.id),
+            ('state', 'in', ['approved', 'posted'])
+        ]</field>
+        <field name="groups" eval="[(4, ref('group_travel_accounting_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Müdür: Tüm kayıtlara erişim -->
+    <record id="travel_accounting_record_rule_manager" model="ir.rule">
+        <field name="name">Seyahat Muhasebe Kaydı: Müdür Kuralı</field>
+        <field name="model_id" ref="model_travel_accounting_record"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_travel_accounting_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- Fiş Kalemleri: Kullanıcı kuralı (ana kayıt üzerinden) -->
+    <record id="travel_accounting_line_rule_user" model="ir.rule">
+        <field name="name">Seyahat Fiş Kalemi: Kullanıcı Kuralı</field>
+        <field name="model_id" ref="model_travel_accounting_line"/>
+        <field name="domain_force">[
+            '|',
+            ('travel_id.accounting_user_id', '=', user.id),
+            ('travel_id.state', 'in', ['approved', 'posted'])
+        ]</field>
+        <field name="groups" eval="[(4, ref('group_travel_accounting_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Fiş Kalemleri: Müdür kuralı -->
+    <record id="travel_accounting_line_rule_manager" model="ir.rule">
+        <field name="name">Seyahat Fiş Kalemi: Müdür Kuralı</field>
+        <field name="model_id" ref="model_travel_accounting_line"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_travel_accounting_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+</odoo>

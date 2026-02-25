@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Seyahat Masraf Kategorileri - Demo Verileri -->
+
+    <record id="expense_category_transport" model="travel.expense.category">
+        <field name="name">Ulaşım</field>
+        <field name="code">ULASIM</field>
+        <field name="sequence">10</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="expense_category_accommodation" model="travel.expense.category">
+        <field name="name">Konaklama</field>
+        <field name="code">KONAK</field>
+        <field name="sequence">20</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="expense_category_food" model="travel.expense.category">
+        <field name="name">Yemek &amp; İçecek</field>
+        <field name="code">YEMEK</field>
+        <field name="sequence">30</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="expense_category_entertainment" model="travel.expense.category">
+        <field name="name">Temsil &amp; Ağırlama</field>
+        <field name="code">TEMSIL</field>
+        <field name="sequence">40</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="expense_category_other" model="travel.expense.category">
+        <field name="name">Diğer Giderler</field>
+        <field name="code">DIGER</field>
+        <field name="sequence">50</field>
+        <field name="active" eval="True"/>
+    </record>
+
+</odoo>

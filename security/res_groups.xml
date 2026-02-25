@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Seyahat Muhasebe Yönetimi - Güvenlik Grupları -->
+
+    <record id="module_category_travel_accounting" model="ir.module.category">
+        <field name="name">Seyahat Muhasebesi</field>
+        <field name="description">Seyahat harcamalarının muhasebeleştirilmesi.</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <!-- Muhasebe Kullanıcısı Grubu -->
+    <record id="group_travel_accounting_user" model="res.groups">
+        <field name="name">Muhasebe Kullanıcısı</field>
+        <field name="comment">
+            Seyahat muhasebe kaydı oluşturabilir, düzenleyebilir ve onaya gönderebilir.
+            Sadece kendi oluşturduğu kayıtları görebilir.
+        </field>
+        <field name="category_id" ref="module_category_travel_accounting"/>
+        <field name="implied_ids" eval="[(4, ref('account.group_account_invoice'))]"/>
+    </record>
+
+    <!-- Muhasebe Müdürü Grubu -->
+    <record id="group_travel_accounting_manager" model="res.groups">
+        <field name="name">Muhasebe Müdürü</field>
+        <field name="comment">
+            Tüm seyahat muhasebe kayıtlarını görebilir, onaylayabilir,
+            muhasebe fişi oluşturabilir ve silebilir.
+        </field>
+        <field name="category_id" ref="module_category_travel_accounting"/>
+        <field name="implied_ids" eval="[
+            (4, ref('group_travel_accounting_user')),
+            (4, ref('account.group_account_manager')),
+        ]"/>
+    </record>
+
+</odoo>

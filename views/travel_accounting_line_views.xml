@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Fiş Kalemi - Mini Popup Form (Dialog) -->
+    <record id="travel_accounting_line_view_form" model="ir.ui.view">
+        <field name="name">travel.accounting.line.form</field>
+        <field name="model">travel.accounting.line</field>
+        <field name="arch" type="xml">
+            <form string="Fiş/Masraf Kalemi">
+                <sheet>
+                    <group>
+                        <group string="Harcama Bilgileri">
+                            <field name="name"/>
+                            <field name="expense_date"/>
+                            <field name="category_id"/>
+                            <field name="expense_account_id"/>
+                            <field name="payment_method"/>
+                        </group>
+                        <group string="Tutar Bilgileri">
+                            <field name="quantity"/>
+                            <field name="unit_price"/>
+                            <field name="tax_ids" widget="many2many_tags"/>
+                            <field name="tax_amount"/>
+                            <field name="total_amount"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Fiş Bilgileri">
+                            <field name="receipt_number"/>
+                            <field name="receipt_date"/>
+                            <field name="vendor_name"/>
+                            <field name="vendor_id"/>
+                        </group>
+                        <group string="Ek Bilgiler">
+                            <field name="analytic_account_id"/>
+                            <field name="note"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Ekler">
+                        <field name="attachment_ids" widget="many2many_binary"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Fiş Kalemi - Liste Görünümü (bağımsız) -->
+    <record id="travel_accounting_line_view_list" model="ir.ui.view">
+        <field name="name">travel.accounting.line.list</field>
+        <field name="model">travel.accounting.line</field>
+        <field name="arch" type="xml">
+            <list string="Fiş Kalemleri">
+                <field name="expense_date"/>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="vendor_name"/>
+                <field name="receipt_number"/>
+                <field name="quantity"/>
+                <field name="unit_price"/>
+                <field name="tax_ids" widget="many2many_tags"/>
+                <field name="tax_amount" sum="Toplam KDV"/>
+                <field name="total_amount" sum="Genel Toplam"/>
+                <field name="payment_method"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+</odoo>

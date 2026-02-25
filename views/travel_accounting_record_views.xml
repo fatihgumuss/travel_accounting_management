@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================= -->
+    <!-- Seyahat Muhasebe Kaydı - Form Görünümü        -->
+    <!-- ============================================= -->
+    <record id="travel_accounting_record_view_form" model="ir.ui.view">
+        <field name="name">travel.accounting.record.form</field>
+        <field name="model">travel.accounting.record</field>
+        <field name="arch" type="xml">
+            <form string="Seyahat Muhasebe Kaydı">
+                <header>
+                    <!-- İş akışı butonları -->
+                    <button name="action_submit"
+                            string="Onaya Gönder"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_approve"
+                            string="Onayla"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'submitted'"
+                            groups="travel_accounting_management.group_travel_accounting_manager"/>
+                    <button name="action_post"
+                            string="Muhasebe Fişi Oluştur"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'approved'"
+                            groups="travel_accounting_management.group_travel_accounting_manager"/>
+                    <button name="action_register_payment"
+                            string="Ödeme Kaydet"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'posted' or payment_state == 'paid'"
+                            groups="travel_accounting_management.group_travel_accounting_manager"/>
+                    <button name="action_create_expense_sheet"
+                            string="Masraf Raporu Oluştur"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="state != 'posted' or expense_sheet_count &gt; 0"
+                            groups="travel_accounting_management.group_travel_accounting_manager"/>
+                    <button name="action_cancel"
+                            string="İptal Et"
+                            type="object"
+                            invisible="state not in ('draft', 'submitted')"/>
+                    <button name="action_reset_to_draft"
+                            string="Sıfırla"
+                            type="object"
+                            invisible="state != 'cancelled'"/>
+                    <!-- Durum çubuğu -->
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submitted,approved,posted"/>
+                </header>
+                <sheet>
+                    <!-- Smart Buttons -->
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_move"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-book"
+                                invisible="move_count == 0">
+                            <field name="move_count" widget="statinfo" string="Muhasebe Fişi"/>
+                        </button>
+                        <button name="action_view_payments"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-money"
+                                invisible="payment_count == 0">
+                            <field name="payment_count" widget="statinfo" string="Ödeme"/>
+                        </button>
+                        <button name="action_view_expense_sheet"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-suitcase"
+                                invisible="expense_sheet_count == 0">
+                            <field name="expense_sheet_count" widget="statinfo" string="Masraf Raporu"/>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <h2>
+                            <field name="trip_name" placeholder="Seyahat Adı/Konusu"
+                                   readonly="state == 'posted'"/>
+                        </h2>
+                    </div>
+
+                    <!-- Üst Bilgiler - 2 Sütun -->
+                    <group>
+                        <group string="Seyahat Bilgileri">
+                            <field name="employee_id" readonly="state == 'posted'"/>
+                            <field name="department_id" readonly="state == 'posted'"/>
+                            <field name="accounting_user_id" readonly="state == 'posted'"/>
+                            <field name="reference" readonly="state == 'posted'"/>
+                        </group>
+                        <group string="Tarih ve Yer">
+                            <field name="travel_start_date" readonly="state == 'posted'"/>
+                            <field name="travel_end_date" readonly="state == 'posted'"/>
+                            <field name="accounting_date" readonly="state == 'posted'"/>
+                            <field name="destination" readonly="state == 'posted'"/>
+                        </group>
+                    </group>
+
+                    <!-- Muhasebe Ayarları -->
+                    <group string="Muhasebe Ayarları">
+                        <group>
+                            <field name="journal_id" readonly="state == 'posted'"/>
+                            <field name="expense_account_id" readonly="state == 'posted'"/>
+                        </group>
+                        <group>
+                            <field name="payable_account_id" readonly="state == 'posted'"/>
+                            <field name="currency_id" readonly="state == 'posted'"
+                                   groups="base.group_multi_currency"/>
+                            <field name="company_id" readonly="state == 'posted'"
+                                   groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+
+                    <!-- Notebook / Sekmeler -->
+                    <notebook>
+                        <!-- Sekme 1: Fiş Kalemleri -->
+                        <page string="Fiş Kalemleri" name="receipt_lines">
+                            <field name="receipt_line_ids"
+                                   readonly="state == 'posted'"
+                                   context="{'default_expense_account_id': expense_account_id}">
+                                <list editable="bottom">
+                                    <field name="expense_date"/>
+                                    <field name="name"/>
+                                    <field name="category_id"/>
+                                    <field name="vendor_name" optional="show"/>
+                                    <field name="receipt_number" optional="show"/>
+                                    <field name="expense_account_id"/>
+                                    <field name="quantity"/>
+                                    <field name="unit_price"/>
+                                    <field name="tax_ids" widget="many2many_tags"/>
+                                    <field name="tax_amount" sum="Toplam KDV"/>
+                                    <field name="total_amount" sum="Genel Toplam"/>
+                                    <field name="payment_method" optional="show"/>
+                                    <field name="attachment_ids" widget="many2many_binary" optional="hide"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="analytic_account_id" optional="hide"/>
+                                </list>
+                                <form>
+                                    <!-- Mini popup form - satıra çift tıklayınca açılır -->
+                                    <group>
+                                        <group string="Harcama Bilgileri">
+                                            <field name="name"/>
+                                            <field name="expense_date"/>
+                                            <field name="category_id"/>
+                                            <field name="expense_account_id"/>
+                                            <field name="payment_method"/>
+                                        </group>
+                                        <group string="Tutar Bilgileri">
+                                            <field name="quantity"/>
+                                            <field name="unit_price"/>
+                                            <field name="tax_ids" widget="many2many_tags"/>
+                                            <field name="tax_amount"/>
+                                            <field name="total_amount"/>
+                                            <field name="currency_id" invisible="1"/>
+                                        </group>
+                                    </group>
+                                    <group>
+                                        <group string="Fiş Bilgileri">
+                                            <field name="receipt_number"/>
+                                            <field name="receipt_date"/>
+                                            <field name="vendor_name"/>
+                                            <field name="vendor_id"/>
+                                        </group>
+                                        <group string="Ek Bilgiler">
+                                            <field name="analytic_account_id"/>
+                                            <field name="note"/>
+                                            <field name="company_id" invisible="1"/>
+                                        </group>
+                                    </group>
+                                    <group string="Ekler">
+                                        <field name="attachment_ids" widget="many2many_binary"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+
+                        <!-- Sekme 2: Muhasebe Özeti -->
+                        <page string="Muhasebe Özeti" name="accounting_summary">
+                            <group>
+                                <group string="Tutar Özeti">
+                                    <field name="total_net_amount"/>
+                                    <field name="total_tax_amount"/>
+                                    <field name="total_amount"/>
+                                </group>
+                                <group string="Muhasebe Fişi Durumu">
+                                    <field name="move_id" readonly="1"/>
+                                    <field name="payment_state"
+                                           widget="badge"
+                                           decoration-success="payment_state == 'paid'"
+                                           decoration-warning="payment_state == 'partial'"
+                                           decoration-danger="payment_state == 'not_paid'"/>
+                                    <field name="expense_sheet_id" readonly="1"/>
+                                </group>
+                            </group>
+                            <group string="Seyahat Amacı">
+                                <field name="purpose" readonly="state == 'posted'" nolabel="1"
+                                       colspan="2" placeholder="Seyahat amacını yazın..."/>
+                            </group>
+                            <group string="Genel Notlar">
+                                <field name="notes" readonly="state == 'posted'" nolabel="1"
+                                       colspan="2"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <!-- Chatter -->
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================= -->
+    <!-- Seyahat Muhasebe Kaydı - Liste Görünümü       -->
+    <!-- ============================================= -->
+    <record id="travel_accounting_record_view_list" model="ir.ui.view">
+        <field name="name">travel.accounting.record.list</field>
+        <field name="model">travel.accounting.record</field>
+        <field name="arch" type="xml">
+            <list string="Seyahat Muhasebe Kayıtları"
+                  decoration-info="state == 'draft'"
+                  decoration-warning="state == 'submitted'"
+                  decoration-success="state == 'approved'"
+                  decoration-primary="state == 'posted'"
+                  decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="trip_name"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="accounting_date"/>
+                <field name="destination"/>
+                <field name="total_amount" sum="Genel Toplam"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="state"
+                       widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'submitted'"
+                       decoration-success="state in ('approved', 'posted')"
+                       decoration-danger="state == 'cancelled'"/>
+                <field name="payment_state"
+                       widget="badge"
+                       decoration-success="payment_state == 'paid'"
+                       decoration-warning="payment_state == 'partial'"
+                       decoration-danger="payment_state == 'not_paid'"
+                       optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ============================================= -->
+    <!-- Seyahat Muhasebe Kaydı - Kanban Görünümü      -->
+    <!-- ============================================= -->
+    <record id="travel_accounting_record_view_kanban" model="ir.ui.view">
+        <field name="name">travel.accounting.record.kanban</field>
+        <field name="model">travel.accounting.record</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="trip_name"/>
+                <field name="employee_id"/>
+                <field name="destination"/>
+                <field name="total_amount"/>
+                <field name="accounting_date"/>
+                <field name="state"/>
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_content">
+                            <div class="o_kanban_record_top">
+                                <div class="o_kanban_record_headings">
+                                    <strong class="o_kanban_record_title">
+                                        <field name="trip_name"/>
+                                    </strong>
+                                </div>
+                                <field name="state" widget="label_selection"
+                                       options="{'classes': {
+                                           'draft': 'info',
+                                           'submitted': 'warning',
+                                           'approved': 'success',
+                                           'posted': 'primary',
+                                           'cancelled': 'danger'
+                                       }}"/>
+                            </div>
+                            <div class="o_kanban_record_body">
+                                <div><strong><field name="name"/></strong></div>
+                                <div><field name="employee_id"/></div>
+                                <div t-if="record.destination.raw_value">
+                                    <i class="fa fa-map-marker"/> <field name="destination"/>
+                                </div>
+                                <div>
+                                    <field name="accounting_date"/>
+                                </div>
+                            </div>
+                            <div class="o_kanban_record_bottom">
+                                <div class="oe_kanban_bottom_left">
+                                    <strong>
+                                        <field name="total_amount" widget="monetary"/>
+                                    </strong>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ============================================= -->
+    <!-- Seyahat Muhasebe Kaydı - Arama Görünümü       -->
+    <!-- ============================================= -->
+    <record id="travel_accounting_record_view_search" model="ir.ui.view">
+        <field name="name">travel.accounting.record.search</field>
+        <field name="model">travel.accounting.record</field>
+        <field name="arch" type="xml">
+            <search string="Seyahat Muhasebe Arama">
+                <!-- Arama alanları -->
+                <field name="name"/>
+                <field name="trip_name"/>
+                <field name="employee_id"/>
+                <field name="reference"/>
+                <field name="destination"/>
+                <!-- Filtreler -->
+                <filter string="Taslak" name="filter_draft"
+                        domain="[('state', '=', 'draft')]"/>
+                <filter string="Onay Bekliyor" name="filter_submitted"
+                        domain="[('state', '=', 'submitted')]"/>
+                <filter string="Onaylandı" name="filter_approved"
+                        domain="[('state', '=', 'approved')]"/>
+                <filter string="Muhasebeye İşlendi" name="filter_posted"
+                        domain="[('state', '=', 'posted')]"/>
+                <filter string="İptal" name="filter_cancelled"
+                        domain="[('state', '=', 'cancelled')]"/>
+                <separator/>
+                <filter string="Kayıtlarım" name="filter_my_records"
+                        domain="[('accounting_user_id', '=', uid)]"/>
+                <separator/>
+                <!-- Gruplama -->
+                <group expand="0" string="Grupla">
+                    <filter string="Durum" name="group_state"
+                            context="{'group_by': 'state'}"/>
+                    <filter string="Departman" name="group_department"
+                            context="{'group_by': 'department_id'}"/>
+                    <filter string="Çalışan" name="group_employee"
+                            context="{'group_by': 'employee_id'}"/>
+                    <filter string="Muhasebe Tarihi (Ay)" name="group_accounting_date"
+                            context="{'group_by': 'accounting_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ============================================= -->
+    <!-- Seyahat Muhasebe Kaydı - Pivot Görünümü       -->
+    <!-- ============================================= -->
+    <record id="travel_accounting_record_view_pivot" model="ir.ui.view">
+        <field name="name">travel.accounting.record.pivot</field>
+        <field name="model">travel.accounting.record</field>
+        <field name="arch" type="xml">
+            <pivot string="Seyahat Muhasebe Analizi">
+                <field name="employee_id" type="row"/>
+                <field name="department_id" type="row"/>
+                <field name="accounting_date" type="col" interval="month"/>
+                <field name="total_amount" type="measure"/>
+                <field name="total_tax_amount" type="measure"/>
+                <field name="total_net_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- ============================================= -->
+    <!-- Seyahat Muhasebe Kaydı - Grafik Görünümü      -->
+    <!-- ============================================= -->
+    <record id="travel_accounting_record_view_graph" model="ir.ui.view">
+        <field name="name">travel.accounting.record.graph</field>
+        <field name="model">travel.accounting.record</field>
+        <field name="arch" type="xml">
+            <graph string="Seyahat Harcama Analizi" type="bar">
+                <field name="department_id"/>
+                <field name="total_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- ============================================= -->
+    <!-- Fiş Kalemleri - Kategori Bazlı Grafik         -->
+    <!-- ============================================= -->
+    <record id="travel_accounting_line_view_graph_category" model="ir.ui.view">
+        <field name="name">travel.accounting.line.graph.category</field>
+        <field name="model">travel.accounting.line</field>
+        <field name="arch" type="xml">
+            <graph string="Kategori Bazlı Harcama Dağılımı" type="pie">
+                <field name="category_id"/>
+                <field name="total_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- ============================================= -->
+    <!-- Actions                                        -->
+    <!-- ============================================= -->
+
+    <!-- Kayıtlarım -->
+    <record id="travel_accounting_record_action_my" model="ir.actions.act_window">
+        <field name="name">Kayıtlarım</field>
+        <field name="res_model">travel.accounting.record</field>
+        <field name="view_mode">list,form,kanban,pivot,graph</field>
+        <field name="context">{'search_default_filter_my_records': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                İlk seyahat muhasebe kaydınızı oluşturun!
+            </p>
+            <p>
+                Çalışanların seyahat harcamalarını buradan muhasebeleştirin.
+            </p>
+        </field>
+    </record>
+
+    <!-- Tüm Kayıtlar (Müdür) -->
+    <record id="travel_accounting_record_action_all" model="ir.actions.act_window">
+        <field name="name">Tüm Kayıtlar</field>
+        <field name="res_model">travel.accounting.record</field>
+        <field name="view_mode">list,form,kanban,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Henüz seyahat muhasebe kaydı bulunmuyor.
+            </p>
+        </field>
+    </record>
+
+    <!-- Onay Bekleyenler -->
+    <record id="travel_accounting_record_action_pending" model="ir.actions.act_window">
+        <field name="name">Onay Bekleyenler</field>
+        <field name="res_model">travel.accounting.record</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="context">{'search_default_filter_submitted': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Onay bekleyen kayıt bulunmuyor.
+            </p>
+        </field>
+    </record>
+
+    <!-- Raporlar - Pivot & Graph -->
+    <record id="travel_accounting_record_action_reports" model="ir.actions.act_window">
+        <field name="name">Seyahat Harcama Raporları</field>
+        <field name="res_model">travel.accounting.record</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="context">{'search_default_filter_posted': 1}</field>
+    </record>
+
+    <!-- Kategori Bazlı Harcama Raporu -->
+    <record id="travel_accounting_line_action_category_report" model="ir.actions.act_window">
+        <field name="name">Kategori Bazlı Harcamalar</field>
+        <field name="res_model">travel.accounting.line</field>
+        <field name="view_mode">graph,list</field>
+        <field name="view_id" ref="travel_accounting_line_view_graph_category"/>
+    </record>
+
+</odoo>

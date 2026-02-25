@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Seyahat Muhasebe Kaydı - Otomatik Sıra Numarası -->
+    
+    <record id="seq_travel_accounting_record" model="ir.sequence">
+        <field name="name">Seyahat Muhasebe Kaydı Sırası</field>
+        <field name="code">travel.accounting.record</field>
+        <field name="prefix">MUH-SEY/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,618 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* travel_accounting_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Turkish\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: travel_accounting_management
+msgid "Travel Accounting Management"
+msgstr "Seyahat Muhasebe Yönetimi"
+
+#. module: travel_accounting_management
+msgid "Travel Accounting Record"
+msgstr "Seyahat Muhasebe Kaydı"
+
+#. module: travel_accounting_management
+msgid "Travel Accounting Receipt Line"
+msgstr "Seyahat Muhasebe Fiş Kalemi"
+
+#. module: travel_accounting_management
+msgid "Travel Expense Category"
+msgstr "Seyahat Masraf Kategorisi"
+
+#. module: travel_accounting_management
+msgid "Record No"
+msgstr "Kayıt No"
+
+#. module: travel_accounting_management
+msgid "Trip Name/Subject"
+msgstr "Seyahat Adı/Konusu"
+
+#. module: travel_accounting_management
+msgid "Employee"
+msgstr "Çalışan"
+
+#. module: travel_accounting_management
+msgid "Department"
+msgstr "Departman"
+
+#. module: travel_accounting_management
+msgid "Company"
+msgstr "Şirket"
+
+#. module: travel_accounting_management
+msgid "Accountant"
+msgstr "Muhasebeci"
+
+#. module: travel_accounting_management
+msgid "Travel Start Date"
+msgstr "Seyahat Başlangıç Tarihi"
+
+#. module: travel_accounting_management
+msgid "Travel End Date"
+msgstr "Seyahat Bitiş Tarihi"
+
+#. module: travel_accounting_management
+msgid "Accounting Date"
+msgstr "Muhasebe Fiş Tarihi"
+
+#. module: travel_accounting_management
+msgid "Destination"
+msgstr "Gidilen Yer/Şehir"
+
+#. module: travel_accounting_management
+msgid "Travel Purpose"
+msgstr "Seyahat Amacı"
+
+#. module: travel_accounting_management
+msgid "Currency"
+msgstr "Para Birimi"
+
+#. module: travel_accounting_management
+msgid "Journal"
+msgstr "Muhasebe Defteri"
+
+#. module: travel_accounting_management
+msgid "Default Expense Account"
+msgstr "Varsayılan Gider Hesabı"
+
+#. module: travel_accounting_management
+msgid "Payable Account"
+msgstr "Borç Hesabı"
+
+#. module: travel_accounting_management
+msgid "Receipt Lines"
+msgstr "Fiş Kalemleri"
+
+#. module: travel_accounting_management
+msgid "State"
+msgstr "Durum"
+
+#. module: travel_accounting_management
+msgid "Draft"
+msgstr "Taslak"
+
+#. module: travel_accounting_management
+msgid "Submitted"
+msgstr "Onay Bekliyor"
+
+#. module: travel_accounting_management
+msgid "Approved"
+msgstr "Onaylandı"
+
+#. module: travel_accounting_management
+msgid "Posted"
+msgstr "Muhasebeye İşlendi"
+
+#. module: travel_accounting_management
+msgid "Cancelled"
+msgstr "İptal Edildi"
+
+#. module: travel_accounting_management
+msgid "Total Amount"
+msgstr "Genel Toplam"
+
+#. module: travel_accounting_management
+msgid "Total Tax Amount"
+msgstr "Toplam KDV"
+
+#. module: travel_accounting_management
+msgid "Net Amount"
+msgstr "Net Tutar"
+
+#. module: travel_accounting_management
+msgid "Journal Entry"
+msgstr "Muhasebe Fişi"
+
+#. module: travel_accounting_management
+msgid "Payment State"
+msgstr "Ödeme Durumu"
+
+#. module: travel_accounting_management
+msgid "Not Paid"
+msgstr "Ödenmedi"
+
+#. module: travel_accounting_management
+msgid "Partial"
+msgstr "Kısmi Ödendi"
+
+#. module: travel_accounting_management
+msgid "Paid"
+msgstr "Ödendi"
+
+#. module: travel_accounting_management
+msgid "Notes"
+msgstr "Genel Notlar"
+
+#. module: travel_accounting_management
+msgid "External Reference"
+msgstr "Harici Referans"
+
+#. module: travel_accounting_management
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: travel_accounting_management
+msgid "Expense Date"
+msgstr "Harcama Tarihi"
+
+#. module: travel_accounting_management
+msgid "Expense Category"
+msgstr "Masraf Kategorisi"
+
+#. module: travel_accounting_management
+msgid "Expense Account"
+msgstr "Gider Hesabı"
+
+#. module: travel_accounting_management
+msgid "Quantity"
+msgstr "Miktar"
+
+#. module: travel_accounting_management
+msgid "Unit Price"
+msgstr "Birim Fiyat"
+
+#. module: travel_accounting_management
+msgid "Tax Rates"
+msgstr "KDV Oranları"
+
+#. module: travel_accounting_management
+msgid "Tax Amount"
+msgstr "KDV Tutarı"
+
+#. module: travel_accounting_management
+msgid "Receipt Number"
+msgstr "Fiş/Fatura No"
+
+#. module: travel_accounting_management
+msgid "Receipt Date"
+msgstr "Fiş Tarihi"
+
+#. module: travel_accounting_management
+msgid "Vendor Name"
+msgstr "Tedarikçi Adı"
+
+#. module: travel_accounting_management
+msgid "Vendor"
+msgstr "Tedarikçi"
+
+#. module: travel_accounting_management
+msgid "Payment Method"
+msgstr "Ödeme Yöntemi"
+
+#. module: travel_accounting_management
+msgid "Cash"
+msgstr "Nakit"
+
+#. module: travel_accounting_management
+msgid "Credit Card"
+msgstr "Kredi Kartı"
+
+#. module: travel_accounting_management
+msgid "Bank Transfer"
+msgstr "Banka Transferi"
+
+#. module: travel_accounting_management
+msgid "Company Card"
+msgstr "Şirket Kartı"
+
+#. module: travel_accounting_management
+msgid "Attachments"
+msgstr "Fiş Görseli/PDF"
+
+#. module: travel_accounting_management
+msgid "Line Note"
+msgstr "Satır Notu"
+
+#. module: travel_accounting_management
+msgid "Analytic Account"
+msgstr "Analitik Hesap"
+
+#. module: travel_accounting_management
+msgid "Category Name"
+msgstr "Kategori Adı"
+
+#. module: travel_accounting_management
+msgid "Short Code"
+msgstr "Kısa Kod"
+
+#. module: travel_accounting_management
+msgid "Default Account"
+msgstr "Varsayılan Hesap"
+
+#. module: travel_accounting_management
+msgid "Active"
+msgstr "Aktif"
+
+#. module: travel_accounting_management
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: travel_accounting_management
+msgid "Submit for Approval"
+msgstr "Onaya Gönder"
+
+#. module: travel_accounting_management
+msgid "Approve"
+msgstr "Onayla"
+
+#. module: travel_accounting_management
+msgid "Create Journal Entry"
+msgstr "Muhasebe Fişi Oluştur"
+
+#. module: travel_accounting_management
+msgid "Cancel"
+msgstr "İptal Et"
+
+#. module: travel_accounting_management
+msgid "Reset to Draft"
+msgstr "Sıfırla"
+
+#. module: travel_accounting_management
+msgid "View Journal Entry"
+msgstr "Muhasebe Fişini Görüntüle"
+
+#. module: travel_accounting_management
+msgid "My Records"
+msgstr "Kayıtlarım"
+
+#. module: travel_accounting_management
+msgid "All Records"
+msgstr "Tüm Kayıtlar"
+
+#. module: travel_accounting_management
+msgid "Pending Approval"
+msgstr "Onay Bekleyenler"
+
+#. module: travel_accounting_management
+msgid "Category Management"
+msgstr "Kategori Yönetimi"
+
+#. module: travel_accounting_management
+msgid "Expense Categories"
+msgstr "Masraf Kategorileri"
+
+#. module: travel_accounting_management
+msgid "Reports"
+msgstr "Raporlar"
+
+#. module: travel_accounting_management
+msgid "Expense Analysis"
+msgstr "Harcama Analizi"
+
+#. module: travel_accounting_management
+msgid "Category Based Expenses"
+msgstr "Kategori Bazlı Harcamalar"
+
+#. module: travel_accounting_management
+msgid "Travel Accounting"
+msgstr "Seyahat Muhasebesi"
+
+#. module: travel_accounting_management
+msgid "Travel Records"
+msgstr "Seyahat Kayıtları"
+
+#. module: travel_accounting_management
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: travel_accounting_management
+msgid "Accounting User"
+msgstr "Muhasebe Kullanıcısı"
+
+#. module: travel_accounting_management
+msgid "Accounting Manager"
+msgstr "Muhasebe Müdürü"
+
+#. module: travel_accounting_management
+msgid "Travel Expense Report"
+msgstr "Seyahat Gider Raporu"
+
+#. module: travel_accounting_management
+msgid "Travel end date cannot be before start date."
+msgstr "Seyahat bitiş tarihi, başlangıç tarihinden önce olamaz."
+
+#. module: travel_accounting_management
+msgid "You must add at least one receipt line before submitting for approval."
+msgstr "Onaya göndermek için en az bir fiş kalemi eklemelisiniz."
+
+#. module: travel_accounting_management
+msgid "Only submitted records can be approved."
+msgstr "Sadece onay bekleyen kayıtlar onaylanabilir."
+
+#. module: travel_accounting_management
+msgid "Journal entries can only be created for approved records."
+msgstr "Sadece onaylanmış kayıtlar için muhasebe fişi oluşturulabilir."
+
+#. module: travel_accounting_management
+msgid "Receipt lines are required to create a journal entry."
+msgstr "Muhasebe fişi oluşturmak için fiş kalemi gereklidir."
+
+#. module: travel_accounting_management
+msgid "Payable account must be specified."
+msgstr "Borç hesabı (ödenecek hesap) belirtilmelidir."
+
+#. module: travel_accounting_management
+msgid "Posted records cannot be edited. Cancel the journal entry first."
+msgstr "Muhasebeye işlenmiş kayıtlar düzenlenemez. Önce muhasebe fişini iptal edin."
+
+#. module: travel_accounting_management
+msgid "Posted records cannot be deleted. Cancel the journal entry first."
+msgstr "Muhasebeye işlenmiş kayıtlar silinemez. Önce muhasebe fişini iptal edin."
+
+#. module: travel_accounting_management
+msgid "Posted records cannot be cancelled directly. Cancel the journal entry first."
+msgstr "Muhasebeye işlenmiş kayıtlar doğrudan iptal edilemez. Önce muhasebe fişini iptal edin."
+
+#. module: travel_accounting_management
+msgid "Only draft or submitted records can be cancelled."
+msgstr "Sadece taslak veya onay bekleyen kayıtlar iptal edilebilir."
+
+#. module: travel_accounting_management
+msgid "Only cancelled records can be reset to draft."
+msgstr "Sadece iptal edilmiş kayıtlar sıfırlanabilir."
+
+#. module: travel_accounting_management
+msgid "Record submitted for approval."
+msgstr "Kayıt onaya gönderildi."
+
+#. module: travel_accounting_management
+msgid "Record approved."
+msgstr "Kayıt onaylandı."
+
+#. module: travel_accounting_management
+msgid "Journal entry created: %s"
+msgstr "Muhasebe fişi oluşturuldu: %s"
+
+#. module: travel_accounting_management
+msgid "Record cancelled."
+msgstr "Kayıt iptal edildi."
+
+#. module: travel_accounting_management
+msgid "Record reset to draft."
+msgstr "Kayıt taslak durumuna sıfırlandı."
+
+#. module: travel_accounting_management
+msgid "No journal entry found for this record."
+msgstr "Bu kayıt için muhasebe fişi bulunmamaktadır."
+
+#. module: travel_accounting_management
+msgid "Travel expense - %s"
+msgstr "Seyahat harcaması - %s"
+
+#. module: travel_accounting_management
+msgid "%s - VAT"
+msgstr "%s - KDV"
+
+#. module: travel_accounting_management
+msgid "Transport"
+msgstr "Ulaşım"
+
+#. module: travel_accounting_management
+msgid "Accommodation"
+msgstr "Konaklama"
+
+#. module: travel_accounting_management
+msgid "Food & Beverage"
+msgstr "Yemek & İçecek"
+
+#. module: travel_accounting_management
+msgid "Representation & Hospitality"
+msgstr "Temsil & Ağırlama"
+
+#. module: travel_accounting_management
+msgid "Other Expenses"
+msgstr "Diğer Giderler"
+
+#. module: travel_accounting_management
+msgid "Create your first travel accounting record!"
+msgstr "İlk seyahat muhasebe kaydınızı oluşturun!"
+
+#. module: travel_accounting_management
+msgid "Track employee travel expenses through accounting here."
+msgstr "Çalışanların seyahat harcamalarını buradan muhasebeleştirin."
+
+#. module: travel_accounting_management
+msgid "No travel accounting records found."
+msgstr "Henüz seyahat muhasebe kaydı bulunmuyor."
+
+#. module: travel_accounting_management
+msgid "No pending approval records found."
+msgstr "Onay bekleyen kayıt bulunmuyor."
+
+#. module: travel_accounting_management
+msgid "Create your first expense category!"
+msgstr "İlk masraf kategorinizi oluşturun!"
+
+#. module: travel_accounting_management
+msgid "Define expense types such as Transport, Accommodation, Food."
+msgstr "Ulaşım, Konaklama, Yemek gibi masraf türlerini tanımlayın."
+
+#. module: travel_accounting_management
+msgid "Travel Information"
+msgstr "Seyahat Bilgileri"
+
+#. module: travel_accounting_management
+msgid "Date and Location"
+msgstr "Tarih ve Yer"
+
+#. module: travel_accounting_management
+msgid "Accounting Settings"
+msgstr "Muhasebe Ayarları"
+
+#. module: travel_accounting_management
+msgid "Amount Summary"
+msgstr "Tutar Özeti"
+
+#. module: travel_accounting_management
+msgid "Journal Entry Status"
+msgstr "Muhasebe Fişi Durumu"
+
+#. module: travel_accounting_management
+msgid "Accounting Summary"
+msgstr "Muhasebe Özeti"
+
+#. module: travel_accounting_management
+msgid "Expense Information"
+msgstr "Harcama Bilgileri"
+
+#. module: travel_accounting_management
+msgid "Amount Information"
+msgstr "Tutar Bilgileri"
+
+#. module: travel_accounting_management
+msgid "Receipt Information"
+msgstr "Fiş Bilgileri"
+
+#. module: travel_accounting_management
+msgid "Additional Information"
+msgstr "Ek Bilgiler"
+
+#. module: travel_accounting_management
+msgid "Group by"
+msgstr "Grupla"
+
+#. module: travel_accounting_management
+msgid "Accounting Date (Month)"
+msgstr "Muhasebe Tarihi (Ay)"
+
+#. module: travel_accounting_management
+msgid "Travel Expense Analysis"
+msgstr "Seyahat Harcama Analizi"
+
+#. module: travel_accounting_management
+msgid "Category Based Expense Distribution"
+msgstr "Kategori Bazlı Harcama Dağılımı"
+
+#. module: travel_accounting_management
+msgid "Travel Expense Reports"
+msgstr "Seyahat Harcama Raporları"
+
+#. module: travel_accounting_management
+msgid "Expense account is not specified for receipt line \"%s\". Please assign an expense account to all lines."
+msgstr "\"%s\" fiş kaleminde gider hesabı belirtilmemiş. Lütfen tüm kalemlere gider hesabı atayın."
+
+#. module: travel_accounting_management
+msgid "Tax account is not defined for tax \"%s\". Please check tax settings."
+msgstr "\"%s\" vergisi için hesap tanımlanmamış. Lütfen vergi ayarlarını kontrol edin."
+
+#. module: travel_accounting_management
+msgid "New"
+msgstr "Yeni"
+
+#. module: travel_accounting_management
+msgid "Expense Product"
+msgstr "Masraf Ürünü"
+
+#. module: travel_accounting_management
+msgid "Expense product mapping for Odoo Expenses module."
+msgstr "Odoo Masraflar modülünde kullanılacak masraf ürünü eşleştirmesi."
+
+#. module: travel_accounting_management
+msgid "Expense Record"
+msgstr "Masraf Kaydı"
+
+#. module: travel_accounting_management
+msgid "Related expense record created in Odoo Expenses module."
+msgstr "Odoo Masraflar modülünde oluşturulan ilişkili masraf kaydı."
+
+#. module: travel_accounting_management
+msgid "Expense Report"
+msgstr "Masraf Raporu"
+
+#. module: travel_accounting_management
+msgid "Related expense report created in Odoo Expenses module."
+msgstr "Odoo Masraflar modülünde oluşturulan ilişkili masraf raporu."
+
+#. module: travel_accounting_management
+msgid "Expense Report Count"
+msgstr "Masraf Raporu Sayısı"
+
+#. module: travel_accounting_management
+msgid "Create Expense Report"
+msgstr "Masraf Raporu Oluştur"
+
+#. module: travel_accounting_management
+msgid "An expense report has already been created for this record."
+msgstr "Bu kayıt için zaten bir masraf raporu oluşturulmuş."
+
+#. module: travel_accounting_management
+msgid "Expense reports can only be created for posted records."
+msgstr "Masraf raporu sadece muhasebeye işlenmiş kayıtlar için oluşturulabilir."
+
+#. module: travel_accounting_management
+msgid "Receipt lines are required to create an expense report."
+msgstr "Masraf raporu oluşturmak için fiş kalemi gereklidir."
+
+#. module: travel_accounting_management
+msgid "Category or expense product is not defined for line \"%s\". Please set product mapping in expense categories."
+msgstr "\"%s\" kalemi için kategori veya kategoride masraf ürünü tanımlı değil. Lütfen masraf kategorilerinde ürün eşleştirmesini yapın."
+
+#. module: travel_accounting_management
+msgid "Expense report created: %s"
+msgstr "Masraf raporu oluşturuldu: %s"
+
+#. module: travel_accounting_management
+msgid "No expense report found for this record."
+msgstr "Bu kayıt için masraf raporu bulunmamaktadır."
+
+#. module: travel_accounting_management
+msgid "Register Payment"
+msgstr "Ödeme Kaydet"
+
+#. module: travel_accounting_management
+msgid "Payment"
+msgstr "Ödeme"
+
+#. module: travel_accounting_management
+msgid "Payments"
+msgstr "Ödemeler"
+
+#. module: travel_accounting_management
+msgid "Payment Count"
+msgstr "Ödeme Sayısı"
+
+#. module: travel_accounting_management
+msgid "Journal entry must be created first."
+msgstr "Önce muhasebe fişi oluşturulmalıdır."
+
+#. module: travel_accounting_management
+msgid "This record is already fully paid."
+msgstr "Bu kayıt zaten tamamen ödenmiştir."
+
+#. module: travel_accounting_management
+msgid "No payable line found or all lines are already reconciled."
+msgstr "Ödenecek hesap satırı bulunamadı veya tüm satırlar zaten mutabakat edilmiş."
+

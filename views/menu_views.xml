@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================= -->
+    <!-- Seyahat Muhasebesi - Menü Yapısı              -->
+    <!-- ============================================= -->
+
+    <!-- Ana Menü -->
+    <menuitem id="menu_travel_accounting_root"
+              name="Seyahat Muhasebesi"
+              web_icon="travel_accounting_management,static/description/icon.png"
+              sequence="45"/>
+
+    <!-- Alt Menüler -->
+    <menuitem id="menu_travel_accounting_records"
+              name="Seyahat Kayıtları"
+              parent="menu_travel_accounting_root"
+              sequence="10"/>
+
+    <!-- Kayıtlarım -->
+    <menuitem id="menu_travel_accounting_my_records"
+              name="Kayıtlarım"
+              parent="menu_travel_accounting_records"
+              action="travel_accounting_record_action_my"
+              sequence="10"/>
+
+    <!-- Tüm Kayıtlar (Müdür) -->
+    <menuitem id="menu_travel_accounting_all_records"
+              name="Tüm Kayıtlar"
+              parent="menu_travel_accounting_records"
+              action="travel_accounting_record_action_all"
+              groups="travel_accounting_management.group_travel_accounting_manager"
+              sequence="20"/>
+
+    <!-- Onay Bekleyenler -->
+    <menuitem id="menu_travel_accounting_pending"
+              name="Onay Bekleyenler"
+              parent="menu_travel_accounting_records"
+              action="travel_accounting_record_action_pending"
+              groups="travel_accounting_management.group_travel_accounting_manager"
+              sequence="30"/>
+
+    <!-- Yapılandırma -->
+    <menuitem id="menu_travel_accounting_config"
+              name="Yapılandırma"
+              parent="menu_travel_accounting_root"
+              groups="travel_accounting_management.group_travel_accounting_manager"
+              sequence="40"/>
+
+    <!-- Kategori Yönetimi -->
+    <menuitem id="menu_travel_expense_category"
+              name="Masraf Kategorileri"
+              parent="menu_travel_accounting_config"
+              action="travel_expense_category_action"
+              sequence="10"/>
+
+    <!-- Raporlar -->
+    <menuitem id="menu_travel_accounting_reports"
+              name="Raporlar"
+              parent="menu_travel_accounting_root"
+              sequence="50"/>
+
+    <!-- Harcama Raporu (Pivot & Graph) -->
+    <menuitem id="menu_travel_accounting_report_analysis"
+              name="Harcama Analizi"
+              parent="menu_travel_accounting_reports"
+              action="travel_accounting_record_action_reports"
+              sequence="10"/>
+
+    <!-- Kategori Bazlı Rapor -->
+    <menuitem id="menu_travel_accounting_report_category"
+              name="Kategori Bazlı Harcamalar"
+              parent="menu_travel_accounting_reports"
+              action="travel_accounting_line_action_category_report"
+              sequence="20"/>
+
+</odoo>

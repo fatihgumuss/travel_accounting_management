@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================= -->
+    <!-- Seyahat Gider Raporu - QWeb PDF Şablonu       -->
+    <!-- ============================================= -->
+
+    <template id="report_travel_accounting">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Başlık -->
+                        <div class="text-center" style="margin-bottom: 20px;">
+                            <h2><strong>SEYAHAT GİDER RAPORU</strong></h2>
+                        </div>
+
+                        <!-- Üst Bilgi Tablosu -->
+                        <table class="table table-bordered table-sm" style="margin-bottom: 15px;">
+                            <tbody>
+                                <tr>
+                                    <td style="width: 25%;"><strong>Kayıt No:</strong></td>
+                                    <td style="width: 25%;"><t t-esc="doc.name"/></td>
+                                    <td style="width: 25%;"><strong>Seyahat Adı:</strong></td>
+                                    <td style="width: 25%;"><t t-esc="doc.trip_name"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Çalışan:</strong></td>
+                                    <td><t t-esc="doc.employee_id.name"/></td>
+                                    <td><strong>Departman:</strong></td>
+                                    <td><t t-esc="doc.department_id.name or '-'"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Başlangıç Tarihi:</strong></td>
+                                    <td><t t-esc="doc.travel_start_date" t-options="{'widget': 'date'}"/></td>
+                                    <td><strong>Bitiş Tarihi:</strong></td>
+                                    <td><t t-esc="doc.travel_end_date" t-options="{'widget': 'date'}"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Gidilen Yer:</strong></td>
+                                    <td><t t-esc="doc.destination or '-'"/></td>
+                                    <td><strong>Harici Referans:</strong></td>
+                                    <td><t t-esc="doc.reference or '-'"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Muhasebe Bilgileri -->
+                        <table class="table table-bordered table-sm" style="margin-bottom: 15px;">
+                            <tbody>
+                                <tr>
+                                    <td style="width: 25%;"><strong>Muhasebe Tarihi:</strong></td>
+                                    <td style="width: 25%;">
+                                        <t t-esc="doc.accounting_date" t-options="{'widget': 'date'}"/>
+                                    </td>
+                                    <td style="width: 25%;"><strong>Muhasebe Fişi No:</strong></td>
+                                    <td style="width: 25%;">
+                                        <t t-esc="doc.move_id.name or '-'"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Muhasebeci:</strong></td>
+                                    <td><t t-esc="doc.accounting_user_id.name"/></td>
+                                    <td><strong>Durum:</strong></td>
+                                    <td>
+                                        <t t-if="doc.state == 'draft'">Taslak</t>
+                                        <t t-if="doc.state == 'submitted'">Onay Bekliyor</t>
+                                        <t t-if="doc.state == 'approved'">Onaylandı</t>
+                                        <t t-if="doc.state == 'posted'">Muhasebeye İşlendi</t>
+                                        <t t-if="doc.state == 'cancelled'">İptal Edildi</t>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Seyahat Amacı -->
+                        <t t-if="doc.purpose">
+                            <div style="margin-bottom: 15px;">
+                                <strong>Seyahat Amacı:</strong>
+                                <p><t t-esc="doc.purpose"/></p>
+                            </div>
+                        </t>
+
+                        <!-- Fiş Kalemleri Tablosu -->
+                        <h4 style="margin-bottom: 10px;">Fiş Kalemleri</h4>
+                        <table class="table table-bordered table-sm">
+                            <thead>
+                                <tr class="bg-200">
+                                    <th class="text-center" style="width: 3%;">Sıra</th>
+                                    <th class="text-center" style="width: 8%;">Tarih</th>
+                                    <th style="width: 18%;">Açıklama</th>
+                                    <th style="width: 10%;">Kategori</th>
+                                    <th style="width: 10%;">Tedarikçi</th>
+                                    <th style="width: 8%;">Fiş No</th>
+                                    <th class="text-end" style="width: 5%;">Miktar</th>
+                                    <th class="text-end" style="width: 10%;">Birim Fiyat</th>
+                                    <th class="text-end" style="width: 8%;">KDV %</th>
+                                    <th class="text-end" style="width: 10%;">KDV Tutarı</th>
+                                    <th class="text-end" style="width: 10%;">Toplam</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="line_index" t-value="0"/>
+                                <t t-foreach="doc.receipt_line_ids" t-as="line">
+                                    <t t-set="line_index" t-value="line_index + 1"/>
+                                    <tr>
+                                        <td class="text-center"><t t-esc="line_index"/></td>
+                                        <td class="text-center">
+                                            <t t-esc="line.expense_date" t-options="{'widget': 'date'}"/>
+                                        </td>
+                                        <td><t t-esc="line.name"/></td>
+                                        <td><t t-esc="line.category_id.name or '-'"/></td>
+                                        <td><t t-esc="line.vendor_name or '-'"/></td>
+                                        <td><t t-esc="line.receipt_number or '-'"/></td>
+                                        <td class="text-end">
+                                            <t t-esc="line.quantity" t-options="{'widget': 'float', 'precision': 2}"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <t t-esc="line.unit_price"
+                                               t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <t t-esc="', '.join(line.tax_ids.mapped('name'))" t-if="line.tax_ids"/>
+                                            <t t-else="">-</t>
+                                        </td>
+                                        <td class="text-end">
+                                            <t t-esc="line.tax_amount"
+                                               t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <t t-esc="line.total_amount"
+                                               t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <!-- Alt Özet -->
+                        <table class="table table-sm" style="width: 40%; margin-left: auto;">
+                            <tbody>
+                                <tr>
+                                    <td><strong>Net Tutar (KDV Hariç):</strong></td>
+                                    <td class="text-end">
+                                        <t t-esc="doc.total_net_amount"
+                                           t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Toplam KDV:</strong></td>
+                                    <td class="text-end">
+                                        <t t-esc="doc.total_tax_amount"
+                                           t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                    </td>
+                                </tr>
+                                <tr class="border-top">
+                                    <td><strong style="font-size: 14px;">GENEL TOPLAM:</strong></td>
+                                    <td class="text-end">
+                                        <strong style="font-size: 14px;">
+                                            <t t-esc="doc.total_amount"
+                                               t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- İmza Alanları -->
+                        <div style="margin-top: 60px;">
+                            <table class="table table-borderless" style="width: 100%;">
+                                <tbody>
+                                    <tr>
+                                        <td class="text-center" style="width: 33%;">
+                                            <div style="border-top: 1px solid #000; padding-top: 5px; margin-top: 60px;">
+                                                <strong>Muhasebeci</strong><br/>
+                                                <t t-esc="doc.accounting_user_id.name"/>
+                                            </div>
+                                        </td>
+                                        <td class="text-center" style="width: 33%;">
+                                            <div style="border-top: 1px solid #000; padding-top: 5px; margin-top: 60px;">
+                                                <strong>Onaylayan</strong><br/>
+                                                &#160;
+                                            </div>
+                                        </td>
+                                        <td class="text-center" style="width: 33%;">
+                                            <div style="border-top: 1px solid #000; padding-top: 5px; margin-top: 60px;">
+                                                <strong>Tarih</strong><br/>
+                                                <t t-esc="doc.accounting_date" t-options="{'widget': 'date'}"/>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

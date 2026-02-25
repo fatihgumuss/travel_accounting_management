@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- QWeb PDF Rapor Aksiyonu -->
+
+    <record id="action_report_travel_accounting" model="ir.actions.report">
+        <field name="name">Seyahat Gider Raporu</field>
+        <field name="model">travel.accounting.record</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">travel_accounting_management.report_travel_accounting</field>
+        <field name="report_file">travel_accounting_management.report_travel_accounting</field>
+        <field name="print_report_name">'Seyahat Gider Raporu - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_travel_accounting_record"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>
